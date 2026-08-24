@@ -1,0 +1,234 @@
+<!doctype html>
+<html lang="ar" dir="rtl">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<title>طقم الأناقة الرجالي | حقيبة ومحفظة</title>
+<style>
+:root{--bg:#fafaf7;--paper:#fff;--ink:#141510;--green:#1f4d37;--green2:#0f2e20;--sage:#edf4ed;--line:#e5e5de;--muted:#66675f;--gold:#caa24c}
+*{box-sizing:border-box}body{margin:0;background:var(--bg);color:var(--ink);font-family:Tahoma,Arial,sans-serif;line-height:1.7}a{text-decoration:none;color:inherit}.wrap{max-width:1180px;margin:auto;padding:0 18px}
+.top{position:sticky;top:0;z-index:20;background:rgba(250,250,247,.94);backdrop-filter:blur(10px);border-bottom:1px solid var(--line)}
+.topin{display:flex;justify-content:space-between;align-items:center;padding:12px 18px}.brand{font-weight:900}.brand span{color:var(--green)}.admin{background:var(--ink);color:#fff;padding:9px 14px;border-radius:10px;font-size:13px}
+.hero{padding:18px 0 30px}.hero img{width:100%;display:block;border-radius:24px;box-shadow:0 18px 45px -22px #0005}
+.hero-actions{display:flex;gap:12px;flex-wrap:wrap;justify-content:center;margin-top:16px}.btn{display:inline-flex;align-items:center;justify-content:center;padding:13px 20px;border-radius:12px;font-weight:900;border:1px solid var(--line);cursor:pointer}.primary{background:var(--green);color:#fff;border-color:var(--green)}.ghost{background:#fff}
+.section{padding:48px 0}.head{text-align:center;margin-bottom:24px}.head h2{margin:7px 0;font-size:30px}.head p{margin:0;color:var(--muted)}
+.cards{display:grid;grid-template-columns:repeat(3,1fr);gap:16px}
+.card{background:var(--paper);border:1px solid var(--line);border-radius:20px;overflow:hidden;box-shadow:0 10px 25px -20px #0005}
+.card img{width:100%;aspect-ratio:1/1;object-fit:cover;background:#f1f1ec}.card-body{padding:18px}.pill{display:inline-block;background:var(--sage);color:var(--green2);padding:5px 10px;border-radius:999px;font-size:12px;font-weight:900}.price{font-size:25px;font-weight:900;margin:8px 0}.muted{color:var(--muted);font-size:14px}
+.swatches{display:flex;gap:10px;align-items:center;margin:12px 0;flex-wrap:wrap}.sw{width:34px;height:34px;border-radius:50%;border:2px solid #fff;outline:2px solid var(--line);cursor:pointer}.sw.active{outline:3px solid var(--green)}.sw.black{background:#111}.sw.blue{background:#24365b}.sw.green{background:#31523c}
+.feature-grid{display:grid;grid-template-columns:repeat(4,1fr);gap:12px}.feature{background:#fff;border:1px solid var(--line);border-radius:16px;padding:18px}.feature b{display:block;margin-bottom:5px}
+.banner{background:var(--green2);color:#fff;border-radius:24px;padding:28px}.banner h2{margin:0 0 8px}.banner p{margin:0;color:#fff9}
+.gallery{display:grid;grid-template-columns:repeat(4,1fr);gap:10px}.gallery img{width:100%;aspect-ratio:1/1;object-fit:cover;border-radius:14px;border:1px solid var(--line)}
+footer{padding:35px 0 70px;text-align:center;color:var(--muted);font-size:13px}
+@media(max-width:850px){.cards{grid-template-columns:1fr}.feature-grid{grid-template-columns:1fr 1fr}.gallery{grid-template-columns:1fr 1fr}}@media(max-width:520px){.feature-grid{grid-template-columns:1fr}.head h2{font-size:25px}}
+</style>
+<script src="https://cdn.jsdelivr.net/npm/@supabase/supabase-js@2"></script>
+<script src="config.js"></script>
+<script src="delivery.js"></script>
+</head>
+<body>
+<header class="top"><div class="topin wrap"><div class="brand">طقم الأناقة <span>2026</span></div><a class="admin" href="dashboard.html">لوحة التحكم</a></div></header>
+
+<main>
+<section class="hero"><div class="wrap">
+<img src="assets/landing-hero.webp" alt="طقم الحقيبة والمحفظة">
+<div class="hero-actions"><a class="btn primary" href="#offers">🛒 اطلب الآن</a><a class="btn ghost" href="#offers">شاهد العروض</a></div>
+</div></section>
+
+<section id="offers" class="section"><div class="wrap">
+<div class="head"><div class="pill">اختر كل منتج ولونه بشكل مستقل</div><h2>العروض المتوفرة</h2><p>يمكنك اختيار لون الحقيبة بشكل مستقل، ولون المحفظة بشكل مستقل.</p></div>
+<div class="cards">
+
+<article class="card" data-product="pack">
+<img id="packImg" src="assets/pack-bleu.jpg" alt="طقم حقيبة ومحفظة">
+<div class="card-body">
+<span class="pill">🔥 العرض الأكثر طلبًا</span>
+<h3>طقم كامل — حقيبة + محفظة</h3>
+<p class="muted">اختر لون الحقيبة ولون المحفظة كل واحد على حدة.</p>
+<div><b>لون الحقيبة:</b></div>
+<div class="swatches">
+<button class="sw active sw blue" data-target="packBag" data-value="أزرق" aria-label="أزرق"></button>
+<button class="sw green" data-target="packBag" data-value="أخضر" aria-label="أخضر"></button>
+<button class="sw black" data-target="packBag" data-value="أسود" aria-label="أسود"></button>
+</div>
+<div><b>لون المحفظة:</b></div>
+<div class="swatches">
+<button class="sw active sw blue" data-target="packWallet" data-value="أزرق" aria-label="أزرق"></button>
+<button class="sw black" data-target="packWallet" data-value="أسود" aria-label="أسود"></button>
+</div>
+<p id="packChoice" class="muted">الحقيبة: أزرق — المحفظة: أزرق</p>
+<div class="price">3,790 دج</div>
+<a class="btn primary" href="#order">اطلب الطقم</a>
+</div></article>
+
+<article class="card" data-product="bag">
+<img id="bagImg" src="assets/sacoche-bleu.jpg" alt="حقيبة">
+<div class="card-body">
+<span class="pill">العرض 2</span>
+<h3>الحقيبة فقط</h3><p class="muted">اختر اللون المناسب لك.</p>
+<div class="swatches">
+<button class="sw active sw blue" data-target="bagColor" data-value="أزرق" aria-label="أزرق"></button>
+<button class="sw green" data-target="bagColor" data-value="أخضر" aria-label="أخضر"></button>
+<button class="sw black" data-target="bagColor" data-value="أسود" aria-label="أسود"></button>
+</div>
+<p id="bagChoice" class="muted">اللون المختار: أزرق</p>
+<div class="price">2,500 دج</div><a class="btn primary" href="#order">اطلب الحقيبة</a>
+</div></article>
+
+<article class="card" data-product="wallet">
+<img id="walletImg" src="assets/porte-monnaie-bleu.jpg" alt="محفظة">
+<div class="card-body">
+<span class="pill">العرض 3</span>
+<h3>المحفظة فقط</h3><p class="muted">اختر اللون المناسب لك.</p>
+<div class="swatches">
+<button class="sw active sw blue" data-target="walletColor" data-value="أزرق" aria-label="أزرق"></button>
+<button class="sw black" data-target="walletColor" data-value="أسود" aria-label="أسود"></button>
+</div>
+<p id="walletChoice" class="muted">اللون المختار: أزرق</p>
+<div class="price">1,500 دج</div><a class="btn primary" href="#order">اطلب المحفظة</a>
+</div></article>
+
+</div></div></section>
+
+<section class="section"><div class="wrap"><div class="banner">
+<h2>لماذا هذا الطقم؟</h2><p>تصميم أنيق، ألوان متعددة، تغليف هدية، وخيار شراء الحقيبة والمحفظة معًا أو كل منتج بشكل منفصل.</p>
+</div></div></section>
+
+<section class="section"><div class="wrap">
+<div class="head"><h2>مميزات المنتج</h2><p>تفاصيل تجعل الاختيار أسهل.</p></div>
+<div class="feature-grid">
+<div class="feature"><b>🎁 تغليف أنيق</b><span class="muted">مناسب كهدية.</span></div>
+<div class="feature"><b>🎨 ألوان متعددة</b><span class="muted">اختر لون كل منتج بشكل منفصل.</span></div>
+<div class="feature"><b>🚚 توصيل</b><span class="muted">إمكانية إضافة أسعار التوصيل حسب الولاية.</span></div>
+<div class="feature"><b>💵 الدفع عند الاستلام</b><span class="muted">يتم تأكيد الطلب قبل الشحن.</span></div>
+</div></div></section>
+
+<section class="section"><div class="wrap">
+<div class="head"><h2>معرض الصور</h2><p>صور حقيقية للمنتجات والتغليف.</p></div>
+<div class="gallery">
+<img src="assets/pack-bleu.jpg" alt="">
+<img src="assets/pack-vert.jpg" alt="">
+<img src="assets/pack-noir.jpg" alt="">
+<img src="assets/sacoche-detail-bleu.jpg" alt="">
+<img src="assets/sacoche-bleu.jpg" alt="">
+<img src="assets/sacoche-vert.jpg" alt="">
+<img src="assets/sacoche-noir.jpg" alt="">
+<img src="assets/porte-detail.jpg" alt="">
+</div></div></section>
+
+<section id="order" class="section"><div class="wrap">
+<div class="head"><h2>تأكيد الطلب</h2><p>تمت إضافة 69 ولاية مع أسعار مكتب التوصيل والتوصيل إلى المنزل. يمكنك تعديل الأسعار من ملف delivery.js.</p></div>
+<div class="card" style="padding:22px">
+<div class="feature-grid">
+<div class="feature"><b>الاسم واللقب</b><input id="name" style="width:100%;padding:10px;margin-top:6px" placeholder="اكتب اسمك"></div>
+<div class="feature"><b>رقم الهاتف</b><input id="phone" style="width:100%;padding:10px;margin-top:6px" placeholder="05 / 06 / 07"></div>
+<div class="feature"><b>الولاية</b><select id="wilaya" style="width:100%;padding:10px;margin-top:6px"></select></div>
+<div class="feature"><b>العرض</b><select id="offer" style="width:100%;padding:10px;margin-top:6px"><option value="pack">الطقم الكامل — 3,790 دج</option><option value="bag">الحقيبة فقط — 2,500 دج</option><option value="wallet">المحفظة فقط — 1,500 دج</option></select></div>
+</div>
+
+<div style="margin-top:16px"><b>نوع التوصيل</b>
+<div class="feature-grid" style="margin-top:10px">
+<label class="feature"><input type="radio" name="delivery" value="bureau" checked> 🚚 مكتب التوصيل</label>
+<label class="feature"><input type="radio" name="delivery" value="domicile"> 🏠 التوصيل إلى المنزل</label>
+</div></div>
+
+<div class="feature-grid" style="margin-top:16px">
+<div class="feature"><b>سعر المنتج</b><div id="productPrice" class="price">3,790 دج</div></div>
+<div class="feature"><b>سعر التوصيل</b><div id="deliveryPrice" class="price">—</div></div>
+<div class="feature"><b>المجموع</b><div id="totalPrice" class="price">—</div></div>
+<div class="feature"><b>الألوان</b><div id="chosenColors" class="muted">الحقيبة: أزرق / المحفظة: أزرق</div></div>
+</div>
+
+<button id="submit" class="btn primary" style="width:100%;margin-top:16px">✅ إرسال الطلب</button>
+<p id="msg" class="muted" style="text-align:center;margin-bottom:0"></p>
+</div></div></section>
+</main>
+
+<footer>© 2026 طقم الأناقة الرجالي — جميع الحقوق محفوظة</footer>
+
+<script>
+const bagImages={أزرق:"assets/sacoche-bleu.jpg",أخضر:"assets/sacoche-vert.jpg",أسود:"assets/sacoche-noir.jpg"};
+const walletImages={أزرق:"assets/porte-monnaie-bleu.jpg",أسود:"assets/porte-monnaie-noir.jpg"};
+const packImages={أزرق:"assets/pack-bleu.jpg",أخضر:"assets/pack-vert.jpg",أسود:"assets/pack-noir.jpg"};
+let packBag="أزرق", packWallet="أزرق", bagColor="أزرق", walletColor="أزرق";
+
+const prices={pack:3790,bag:2500,wallet:1500};
+const wilayaSelect=document.querySelector("#wilaya");
+(window.WILAYAS||[]).forEach(w=>{const o=document.createElement("option");o.value=w.code;o.textContent=`${String(w.code).padStart(2,"0")} — ${w.name}`;wilayaSelect.appendChild(o);});
+
+function currentDelivery(){
+ const w=(window.WILAYAS||[]).find(x=>x.code===Number(wilayaSelect.value));
+ const type=document.querySelector('input[name="delivery"]:checked').value;
+ return w?(type==="bureau"?Number(w.bureau):Number(w.domicile)):0;
+}
+function refreshTotal(){
+ const product=prices[document.querySelector("#offer").value], ship=currentDelivery();
+ document.querySelector("#productPrice").textContent=product.toLocaleString("fr-DZ")+" دج";
+ document.querySelector("#deliveryPrice").textContent=ship.toLocaleString("fr-DZ")+" دج";
+ document.querySelector("#totalPrice").textContent=(product+ship).toLocaleString("fr-DZ")+" دج";
+ document.querySelector("#chosenColors").textContent=`الحقيبة: ${packBag} / المحفظة: ${packWallet}`;
+}
+function activate(target,value,btn){
+ document.querySelectorAll(`[data-target="${target}"]`).forEach(x=>x.classList.remove("active"));
+ btn.classList.add("active");
+ if(target==="packBag"){packBag=value;document.querySelector("#packImg").src=packImages[value];}
+ if(target==="packWallet"){packWallet=value;document.querySelector("#packImg").src=packImages[packBag];}
+ if(target==="bagColor"){bagColor=value;document.querySelector("#bagImg").src=bagImages[value];}
+ if(target==="walletColor"){walletColor=value;document.querySelector("#walletImg").src=walletImages[value];}
+ document.querySelector("#packChoice")?.replaceChildren(document.createTextNode(`الحقيبة: ${packBag} — المحفظة: ${packWallet}`));
+ document.querySelector("#bagChoice")?.replaceChildren(document.createTextNode(`اللون المختار: ${bagColor}`));
+ document.querySelector("#walletChoice")?.replaceChildren(document.createTextNode(`اللون المختار: ${walletColor}`));
+ refreshTotal();
+}
+document.querySelectorAll(".sw").forEach(btn=>btn.addEventListener("click",()=>activate(btn.dataset.target,btn.dataset.value,btn)));
+document.querySelector("#wilaya").addEventListener("change",refreshTotal);
+document.querySelector("#offer").addEventListener("change",refreshTotal);
+document.querySelectorAll('input[name="delivery"]').forEach(r=>r.addEventListener("change",refreshTotal));
+refreshTotal();
+
+document.querySelector("#submit").addEventListener("click",()=>{
+ const msg=document.querySelector("#msg");
+ const name=document.querySelector("#name").value.trim();
+ const phone=document.querySelector("#phone").value.trim();
+ const wilayaCode=Number(wilayaSelect.value);
+ const offer=document.querySelector("#offer").value;
+ const w=(window.WILAYAS||[]).find(x=>x.code===wilayaCode);
+ const deliveryType=document.querySelector('input[name="delivery"]:checked').value;
+ const deliveryPrice=currentDelivery();
+ const productPrice=prices[offer];
+
+ if(!name||!phone||!wilayaCode||!w){
+   msg.textContent="يرجى إدخال الاسم ورقم الهاتف والولاية.";
+   return;
+ }
+
+ const order={
+   id:"ORD-"+Date.now(),
+   created_at:new Date().toISOString(),
+   name,phone,
+   wilaya:`${String(w.code).padStart(2,"0")} — ${w.name}`,
+   offer:offer==="pack"?"الطقم الكامل":offer==="bag"?"الحقيبة فقط":"المحفظة فقط",
+   pack_bag:packBag,pack_wallet:packWallet,bag_color:bagColor,wallet_color:walletColor,
+   delivery_type:deliveryType==="bureau"?"مكتب التوصيل":"التوصيل إلى المنزل",
+   delivery_price:deliveryPrice,product_price:productPrice,total_price:productPrice+deliveryPrice,status:"new"
+ };
+
+ const orders=JSON.parse(localStorage.getItem("auraOrders")||"[]");
+ orders.unshift(order);
+ localStorage.setItem("auraOrders",JSON.stringify(orders));
+
+ msg.textContent="✅ تم تسجيل الطلب بنجاح. ستظهر مباشرة في لوحة التحكم.";
+ document.querySelector("#submit").disabled=true;
+
+ // Optional cloud sync when Supabase is correctly configured.
+ try{
+   const cfg=window.SUPABASE_CONFIG;
+   if(window.supabase && cfg && /^https:\/\//.test(cfg.url||"") && cfg.anonKey && !String(cfg.anonKey).includes("YOUR_")){
+     const sb=window.supabase.createClient(cfg.url,cfg.anonKey);
+     sb.from("orders").insert([order]).then(({error})=>{ if(error) console.warn("Cloud sync failed:",error); });
+   }
+ }catch(e){ console.warn("Cloud sync skipped:",e); }
+});
+</script>
+</body>
+</html>
